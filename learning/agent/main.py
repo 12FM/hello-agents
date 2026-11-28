@@ -1,10 +1,11 @@
 
+import os
 import re
 
-from prompt import AGENT_SYSTEM_PROMPT
+from prompt import *
 from llmapi import DeepSeekClient
-from weather_tool import get_weather
-from attraction_tool import get_attraction
+from weather_tool import *
+from attraction_tool import *
 # 将所有工具函数放入一个字典，方便后续调用
 available_tools = {
     "get_weather": get_weather,
@@ -12,17 +13,19 @@ available_tools = {
 }
 
 # --- 1. 配置 DeepSeek 客户端 ---
-# 密钥由 PyCharm 运行配置中的 DEEPSEEK_API_KEY 提供。
+DEEPSEEK_API_KEY = os.environ["DEEPSEEK_API_KEY"]
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEEPSEEK_MODEL_ID = "deepseek-flash"
+# TAVILY_API_KEY 同样在 PyCharm 的环境变量中配置。
 
 deepseek_client = DeepSeekClient(
     model=DEEPSEEK_MODEL_ID,
-    base_url=DEEPSEEK_BASE_URL,
+    api_key=DEEPSEEK_API_KEY,
+    base_url=DEEPSEEK_BASE_URL
 )
 
 # --- 2. 初始化 ---
-user_prompt = "你好，请帮我查询一下今天北京的天气，然后根据天气推荐一个合适的旅游景点。"
+user_prompt = "我想去嘉义旅行15天"
 prompt_history = [f"用户请求: {user_prompt}"]
 
 print(f"用户输入: {user_prompt}\n" + "=" * 40)
